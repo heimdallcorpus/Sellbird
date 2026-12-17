@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ridgewood — Real Estate Walkthroughs</title>
+  <meta name="description" content="Turn listing photos into walkthroughs worth sending. Free preview. Paid master. No filming crew." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css" />
+  <script src="scripts/app.js" defer></script>
+</head>
+<body>
+  <!-- Skip to content -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a class="brand" href="#home">
+        <span class="brand-mark">R</span>
+        <span class="brand-name">Ridgewood</span>
+        <span class="brand-sub">Media House</span>
+      </a>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#composer">Composer</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#content-calendar">Content Calendar</a>
+        <a href="#inquiry">Inquiry</a>
+      </div>
+      <div class="nav-auth" id="nav-auth">
+        <button class="btn btn-outline btn-sm" id="btn-login">Log in</button>
+        <button class="btn btn-primary btn-sm" id="btn-signup">Sign up</button>
+        <div class="nav-user" id="nav-user" hidden>
+          <span class="nav-user-name" id="nav-user-name">User</span>
+          <button class="btn btn-outline btn-sm" id="btn-logout">Log out</button>
+        </div>
+      </div>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <a href="#master" class="btn btn-primary nav-cta">Unlock Master</a>
+    </div>
+  </nav>
+
+  <!-- Auth modal -->
+  <div class="modal" id="auth-modal" hidden>
+    <div class="modal-backdrop" onclick="app.closeAuth()"></div>
+    <div class="modal-panel">
+      <button class="modal-close" onclick="app.closeAuth()">&times;</button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Log in</button>
+        <button class="auth-tab" data-tab="signup">Create account</button>
+      </div>
+      <div class="auth-form" id="auth-login">
+        <h3>Welcome back</h3>
+        <div class="form-row">
+          <label class="field-label">Email</label>
+          <input type="email" id="login-email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-row">
+          <label class="field-label">Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" required />
+        </div>
+        <button class="btn btn-primary btn-full" onclick="app.login()">Log in</button>
+        <div class="auth-message" id="auth-login-msg" hidden></div>
+      </div>
+      <div class="auth-form" id="auth-signup" hidden>
+        <h3>Create account</h3>
+        <div class="form-row">
+          <label class="field-label">Name</label>
+          <input type="text" id="signup-name" placeholder="Jane Agent" />
+        </div>
+        <div class="form-row">
+          <label class="field-label">Email</label>
+          <input type="email" id="signup-email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-row">
+          <label class="field-label">Password</label>
+          <input type="password" id="signup-password" placeholder="••••••••" minlength="6" required />
+        </div>
+        <button class="btn btn-primary btn-full" onclick="app.signup()">Create account</button>
+        <div class="auth-message" id="auth-signup-msg" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="hero-kicker">For agents, landlords &amp; property managers</span>
+          <h1>Turn listing photos into a walkthrough worth sending.</h1>
+          <p class="hero-lead">Upload photos or import from Zillow. Choose a style. Preview free. Unlock the master for your listing page and socials. No filming. No editing crew.</p>
+          <div class="hero-cta-group">
+            <a href="#composer" class="btn btn-primary btn-large">Start with your photos</a>
+            <a href="#pricing" class="btn btn-outline btn-large">See pricing</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><span class="stat-value">3–10</span><span class="stat-label">photos per walkthrough</span></div>
+            <div class="stat"><span class="stat-value">Free</span><span class="stat-label">preview per device</span></div>
+            <div class="stat"><span class="stat-value">720p</span><span class="stat-label">preview / 1080p master</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-phone">
+            <div class="phone-screen">
+              <div class="phone-status-bar">
+                <span class="status-item">9:41</span>
+                <span class="status-item"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 13H2"/><path d="M19 21V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14l4-4h14c1.1 0 2 .9 2 2z"/></svg></span>
+                <span class="status-item">100%</span>
+              </div>
+              <div class="phone-content">
+                <img class="phone-preview-img" id="hero-phone-img" src="" alt="Walkthrough preview" />
+                <div class="phone-placeholder" id="hero-phone-placeholder">
+                  <div class="placeholder-icon">🎬</div>
+                  <p class="placeholder-text">Your walkthrough appears here</p>
+                </div>
+                <div class="phone-controls">
+                  <button class="phone-btn phone-btn-play">▶ Play preview</button>
+                  <button class="phone-btn phone-btn-download">⬇ Download</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            <span class="badge-text">Free preview — no download</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="how-it-works" id="how-it-works">
+      <div class="section-header">
+        <span class="section-kicker">How it works</span>
+        <h2>Photos in, walkthrough out.</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <h3>Upload or import</h3>
+          <p>Choose 3–10 listing photos, or paste a Zillow listing URL to pull images automatically.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <h3>Pick a style</h3>
+          <p>Slow push, warm grade, cinematic zoom, or documentary. Add voiceover or matching reference video.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <h3>Preview free</h3>
+          <p>Generate a free, watermarked 720p preview. One per device. Download it.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">04</div>
+          <h3>Unlock master</h3>
+          <p>Pay ₦10,000 to unlock the unwatermarked 1080p master plus 1:1 and 16:9 crops for socials.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Composer -->
+    <section class="composer-section" id="composer">
+      <div class="composer-header">
+        <div class="composer-header-copy">
+          <span class="section-kicker">Build a walkthrough</span>
+          <h2>The composer</h2>
+          <p>Photos come first. Everything else is styling.</p>
+        </div>
+        <a href="#pricing" class="btn btn-outline">Need the master?</a>
+      </div>
+      <div class="composer-grid">
+        <!-- Left: inputs -->
+        <div class="composer-column composer-column-inputs">
+          <div class="card">
+            <h3 class="card-title">Listing photos</h3>
+            <div class="photo-count">0/10</div>
+            <div class="drop-zone" id="drop-zone">
+              <div class="drop-zone-icon">📷</div>
+              <p class="drop-zone-text">Drop photos here or <strong>choose files</strong></p>
+              <p class="drop-zone-hint">3 to 10 images · JPG or PNG</p>
+              <input type="file" id="photo-input" accept="image/*" multiple hidden />
+              <button class="btn btn-secondary btn-full" id="choose-photos-btn">Choose files</button>
+            </div>
+            <div class="photo-gallery" id="photo-gallery"></div>
+            <div class="listing-import">
+              <label class="import-label">Or import from Zillow</label>
+              <div class="input-group">
+                <input type="url" id="zillow-url" placeholder="https://www.zillow.com/homedetails/..." />
+                <button class="btn btn-secondary btn-sm" id="import-zillow-btn">Import</button>
+              </div>
+              <p class="import-hint">Paste a Zillow listing URL. We pull the listing photos automatically.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Listing details</h3>
+            <div class="form-row">
+              <label class="field-label">Listing name</label>
+              <input type="text" id="listing-name" placeholder="e.g. 12 Maple Ridge Dr" />
+            </div>
+            <div class="form-row">
+              <label class="field-label">What is this for?</label>
+              <select id="listing-purpose">
+                <option value="listing-page">Listing page</option>
+                <option value="social-media">Social media (Instagram/TikTok)</option>
+                <option value="buyer-prep">Buyer prep</option>
+                <option value="rental">Rental listing</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Style</h3>
+            <div class="style-options" id="style-options">
+              <button class="style-chip active" data-style="slow-push">Slow push, warm grade</button>
+              <button class="style-chip" data-style="cinematic-zoom">Cinematic zoom</button>
+              <button class="style-chip" data-style="documentary">Documentary</button>
+              <button class="style-chip" data-style="real-estate-pro">Real estate pro</button>
+            </div>
+            <div class="form-row mt-sm">
+              <label class="field-label">Music bed</label>
+              <select id="music-bed">
+                <option value="ambient">Soft ambient pad</option>
+                <option value="upbeat">Upbeat corporate</option>
+                <option value="none">None (silent)</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label class="field-label">Voiceover / audio (optional)</label>
+              <input type="file" id="voiceover-input" accept="audio/*" />
+              <p class="field-hint">MP3, WAV, M4A</p>
+            </div>
+            <div class="form-row">
+              <label class="field-label">Reference video (optional)</label>
+              <input type="file" id="reference-video-input" accept="video/*" />
+              <p class="field-hint">Match the look of a reference video (mp4, mov, webm)</p>
+            </div>
+            <div class="checkbox-row">
+              <input type="checkbox" id="viral-audio" />
+              <label class="checkbox-label">Use trending/viral audio options (TikTok/Reels library)</label>
+            </div>
+          </div>
+
+          <div class="composer-actions">
+            <button class="btn btn-primary btn-full btn-large" id="generate-preview-btn" disabled>Generate free preview</button>
+            <p class="actions-hint">Free preview is one per device. Watermarked, 720p, downloadable.</p>
+          </div>
+        </div>
+
+        <!-- Right: preview -->
+        <div class="composer-column composer-column-preview">
+          <div class="preview-card">
+            <div class="preview-header">
+              <h3 class="preview-title">Preview</h3>
+              <span class="preview-status" id="preview-status">No preview yet</span>
+            </div>
+            <div class="preview-frame" id="preview-frame">
+              <div class="preview-empty">
+                <div class="preview-empty-icon">🏠</div>
+                <p class="preview-empty-text">Upload photos to see your walkthrough</p>
+              </div>
+              <div class="preview-active" id="preview-active" hidden>
+                <video class="preview-video" id="preview-video" controls playsinline poster=""></video>
+                <div class="preview-watermark" id="preview-watermark">RIDGEWOOD — FREE PREVIEW</div>
+              </div>
+            </div>
+            <div class="preview-info" id="preview-info" hidden>
+              <div class="preview-meta">
+                <span class="meta-chip">720p</span>
+                <span class="meta-chip">Watermarked</span>
+                <span class="meta-chip">Free</span>
+              </div>
+              <div class="preview-actions">
+                <button class="btn btn-secondary btn-sm" id="download-preview-btn" hidden>Download preview</button>
+                <button class="btn btn-outline btn-sm" id="regenerate-btn" hidden>Regenerate</button>
+              </div>
+            </div>
+            <div class="preview-rendering" id="preview-rendering" hidden>
+              <div class="spinner"></div>
+              <p>Rendering your walkthrough…</p>
+            </div>
+          </div>
+
+          <div class="card upgrade-card">
+            <h3 class="card-title">Unlock the master</h3>
+            <p class="upgrade-text">Unwatermarked 1080p master + 1:1 and 16:9 social crops.</p>
+            <div class="pricing-pill">
+              <span class="price">₦10,000</span>
+              <span class="price-note">one-time per listing</span>
+            </div>
+            <button class="btn btn-primary btn-full" id="unlock-master-btn" onclick="app.openPayment()">Unlock master</button>
+            <p class="upgrade-note">Test mode — no real charge.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features-section" id="features">
+      <div class="section-header">
+        <span class="section-kicker">Built for real estate</span>
+        <h2>More than a slideshow</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🏠</div>
+          <h3>House store</h3>
+          <p>Every listing gets its own store page with the walkthrough, photos, and key details ready to share.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🍬</div>
+          <h3>The candy</h3>
+          <p>Just post your images and get a walk-through of your space — no crew, no scheduling, no retakes.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Demographics videos</h3>
+          <p>Presenter-led videos with neighborhood demographics, school data, and local amenities overlaid.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">✨</div>
+          <h3>Predicate text motion graphics</h3>
+          <p>Text that appears in sync with narration — price, beds, baths, square footage, and features.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📥</div>
+          <h3>Preview &amp; download</h3>
+          <p>Free tier gets a preview you can download. Paid tier gets the full master in multiple aspect ratios.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎬</div>
+          <h3>Stylized masters</h3>
+          <p>Work with Ridgewood media house for a better-quality, fully styled video for your brand.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing-section" id="pricing">
+      <div class="section-header">
+        <span class="section-kicker">Simple, honest pricing</span>
+        <h2>Free to start. Pay when you need the master.</h2>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card pricing-card-free">
+          <div class="pricing-head">
+            <span class="pricing-name">Free</span>
+            <span class="pricing-price">₦0</span>
+          </div>
+          <ul class="pricing-features">
+            <li><span class="check">✓</span> 3–10 listing photos</li>
+            <li><span class="check">✓</span> Zillow import</li>
+            <li><span class="check">✓</span> One free preview per device</li>
+            <li><span class="check">✓</span> 720p walkthrough</li>
+            <li><span class="check">✓</span> Download preview</li>
+            <li><span class="lock">✗</span> Watermarked</li>
+            <li><span class="lock">✗</span> 1080p master</li>
+            <li><span class="lock">✗</span> 1:1 &amp; 16:9 crops</li>
+            <li><span class="lock">✗</span> Demographics videos</li>
+          </ul>
+          <a href="#composer" class="btn btn-outline btn-full">Start free preview</a>
+        </div>
+        <div class="pricing-card pricing-card-paid">
+          <div class="pricing-badge">Most popular</div>
+          <div class="pricing-head">
+            <span class="pricing-name">Master</span>
+            <span class="pricing-price">₦10,000</span>
+            <span class="pricing-period">per listing</span>
+          </div>
+          <ul class="pricing-features">
+            <li><span class="check">✓</span> Everything in Free</li>
+            <li><span class="check">✓</span> Unwatermarked 1080p master</li>
+            <li><span class="check">✓</span> 1:1 and 16:9 social crops</li>
+            <li><span class="check">✓</span> Download master</li>
+            <li><span class="check">✓</span> House store page</li>
+            <li><span class="check">✓</span> Priority render queue</li>
+            <li><span class="lock">✗</span> Demographics videos</li>
+            <li><span class="lock">✗</span> Stylized brand video</li>
+            <li><span class="lock">✗</span> Content calendar</li>
+          </ul>
+          <button class="btn btn-primary btn-full btn-large" onclick="app.openPayment()">Unlock master</button>
+        </div>
+        <div class="pricing-card pricing-card-agency">
+          <div class="pricing-badge">Ridgewood Media House</div>
+          <div class="pricing-head">
+            <span class="pricing-name">Stylized Master</span>
+            <span class="pricing-price">Custom</span>
+            <span class="pricing-period">quote</span>
+          </div>
+          <ul class="pricing-features">
+            <li><span class="check">✓</span> Everything in Master</li>
+            <li><span class="check">✓</span> Fully styled brand video</li>
+            <li><span class="check">✓</span> Demographics &amp; motion graphics</li>
+            <li><span class="check">✓</span> Voiceover included</li>
+            <li><span class="check">✓</span> Revision round</li>
+            <li><span class="check">✓</span> Media house production</li>
+            <li><span class="check">✓</span> Brand assets included</li>
+            <li><span class="check">✓</span> Content calendar option</li>
+          </ul>
+          <a href="#inquiry" class="btn btn-outline btn-full">Request a quote</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content Calendar -->
+    <section class="content-calendar-section" id="content-calendar">
+      <div class="section-header">
+        <span class="section-kicker">For businesses &amp; enterprise</span>
+        <h2>Content you can count on, every month.</h2>
+      </div>
+      <div class="calendar-grid">
+        <div class="calendar-copy">
+          <h3>Pitch us as your agency.</h3>
+          <p>We produce a content calendar for your real estate business — walkthroughs, demographic reels, market updates, and social cuts — delivered consistently for a set group of properties or agents.</p>
+          <ul class="calendar-benefits">
+            <li><span class="check">✓</span> 30-day content calendar, planned per business</li>
+            <li><span class="check">✓</span> Walkthrough reels from listings or uploaded photos</li>
+            <li><span class="check">✓</span> Demographic and neighborhood videos</li>
+            <li><span class="check">✓</span> Motion graphics with listing data</li>
+            <li><span class="check">✓</span> Free week to start, paid pack after</li>
+            <li><span class="check">✓</span> One approver, one delivery cadence</li>
+          </ul>
+          <a href="#inquiry" class="btn btn-primary btn-full">Get a content package quote</a>
+        </div>
+        <div class="calendar-visual">
+          <div class="calendar-mock">
+            <div class="calendar-header">
+              <span class="cal-month">June 2026</span>
+              <span class="cal-view">Content calendar · Ridgewood</span>
+            </div>
+            <div class="calendar-days">
+              <div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div><div>S</div>
+            </div>
+            <div class="calendar-dates">
+              <div class="cal-date free">1</div>
+              <div class="cal-date paid">2</div>
+              <div class="cal-date paid">3</div>
+              <div class="cal-date paid">4</div>
+              <div class="cal-date paid">5</div>
+              <div class="cal-date free">6</div>
+              <div class="cal-date free">7</div>
+              <div class="cal-date paid">8</div>
+              <div class="cal-date paid">9</div>
+              <div class="cal-date paid">10</div>
+              <div class="cal-date paid">11</div>
+              <div class="cal-date paid">12</div>
+              <div class="cal-date free">13</div>
+              <div class="cal-date free">14</div>
+              <div class="cal-date paid">15</div>
+              <div class="cal-date paid">16</div>
+              <div class="cal-date paid">17</div>
+              <div class="cal-date paid">18</div>
+              <div class="cal-date paid">19</div>
+              <div class="cal-date free">20</div>
+              <div class="cal-date free">21</div>
+              <div class="cal-date paid">22</div>
+              <div class="cal-date paid">23</div>
+              <div class="cal-date paid">24</div>
+              <div class="cal-date paid">25</div>
+              <div class="cal-date paid">26</div>
+              <div class="cal-date free">27</div>
+              <div class="cal-date free">28</div>
+              <div class="cal-date paid">29</div>
+              <div class="cal-date paid">30</div>
+            </div>
+            <div class="calendar-legend">
+              <div class="legend-item"><span class="legend-dot free"></span> Free week</div>
+              <div class="legend-item"><span class="legend-dot paid"></span> Paid pack</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inquiry -->
+    <section class="inquiry-section" id="inquiry">
+      <div class="inquiry-container">
+        <div class="inquiry-copy">
+          <span class="section-kicker">Tell us your problem</span>
+          <h2>What are you trying to solve?</h2>
+          <p>Whether it's listings that don't convert, video that costs too much, or content that never ships — tell us the problem, and we'll propose the solution.</p>
+        </div>
+        <div class="inquiry-form-card">
+          <form id="inquiry-form" novalidate>
+            <div class="form-row">
+              <label class="field-label">Your name</label>
+              <input type="text" id="inq-name" required placeholder="Jane Agent" />
+            </div>
+            <div class="form-row">
+              <label class="field-label">Business / brokerage</label>
+              <input type="text" id="inq-business" placeholder="Ridgewood Realty" />
+            </div>
+            <div class="form-row">
+              <label class="field-label">Email</label>
+              <input type="email" id="inq-email" required placeholder="jane@example.com" />
+            </div>
+            <div class="form-row">
+              <label class="field-label">Phone</label>
+              <input type="tel" id="inq-phone" placeholder="+234 800 000 0000" />
+            </div>
+            <div class="form-row">
+              <label class="field-label">What problem are you facing?</label>
+              <textarea id="inq-problem" rows="4" required placeholder="e.g. My listings sit too long. I need walkthroughs but can't afford a crew."></textarea>
+            </div>
+            <div class="form-row">
+              <label class="field-label">What solution interests you?</label>
+              <select id="inq-solution">
+                <option value="walkthroughs">Listing walkthroughs (self-serve)</option>
+                <option value="stylized-video">Stylized brand video (media house)</option>
+                <option value="content-calendar">Monthly content calendar (agency package)</option>
+                <option value="demographics">Demographic videos</option>
+                <option value="other">Something else</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label class="field-label">How many listings per month?</label>
+              <select id="inq-volume">
+                <option value="1-5">1–5</option>
+                <option value="6-15">6–15</option>
+                <option value="16-30">16–30</option>
+                <option value="30+">30+</option>
+              </select>
+            </div>
+            <div class="checkbox-row">
+              <input type="checkbox" id="inq-terms" required />
+              <label class="checkbox-label">I agree to be contacted about my inquiry</label>
+            </div>
+            <button class="btn btn-primary btn-full btn-large" type="submit">Send inquiry</button>
+            <div class="form-message" id="inq-message" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Payment modal -->
+    <div class="modal" id="payment-modal" hidden>
+      <div class="modal-backdrop" onclick="app.closePayment()"></div>
+      <div class="modal-panel payment-panel">
+        <button class="modal-close" onclick="app.closePayment()">&times;</button>
+        <h3>Unlock master — ₦10,000</h3>
+        <p>Test mode — no real charge. Unlocks unwatermarked 1080p master + social crops.</p>
+        <div class="form-row">
+          <label class="field-label">Listing name</label>
+          <input type="text" id="pay-listing-name" placeholder="12 Maple Ridge Dr" />
+        </div>
+        <div class="form-row">
+          <label class="field-label">Email for delivery</label>
+          <input type="email" id="pay-email" placeholder="you@example.com" />
+        </div>
+        <button class="btn btn-primary btn-full btn-large" onclick="app.pay()">Pay ₦10,000 &amp; unlock</button>
+        <div class="auth-message" id="pay-msg" hidden></div>
+        <p class="upgrade-note" style="margin-top:1rem">Secure test payment. Master delivered within minutes via email.</p>
+      </div>
+    </div>
+
+    <!-- Master unlock -->
+    <section class="master-section" id="master">
+      <div class="master-card">
+        <div class="master-header">
+          <h2>Unlock your master</h2>
+          <p>Test mode — no real charge in this build.</p>
+        </div>
+        <div class="master-form">
+          <div class="form-row">
+            <label class="field-label">Listing name</label>
+            <input type="text" id="master-listing-name" placeholder="12 Maple Ridge Dr" />
+          </div>
+          <div class="form-row">
+            <label class="field-label">Email for delivery</label>
+            <input type="email" id="master-email" placeholder="you@example.com" />
+          </div>
+          <div class="master-options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="master-crops" checked />
+              Include 1:1 and 16:9 social crops
+            </label>
+          </div>
+          <button class="btn btn-primary btn-full btn-large" id="master-pay-btn">Pay ₦10,000 &amp; unlock</button>
+          <div class="master-note">Secure test payment. Master delivered within minutes via email.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="brand-mark">R</span>
+        <span class="brand-name">Ridgewood</span>
+        <span class="brand-sub">Media House · Real Estate</span>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#composer">Composer</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#content-calendar">Content Calendar</a>
+        <a href="#inquiry">Inquiry</a>
+      </div>
+      <p class="footer-note">&copy; 2026 Ridgewood Media House. Free preview is watermarked and downloadable. Paid master is unwatermarked 1080p.</p>
+    </div>
+  </footer>
+</body>
+</html>
